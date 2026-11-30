@@ -1,0 +1,2677 @@
+
+/* =========================================================
+   HOSPITAL OPERATIONS SYSTEM
+   CENTRAL APPLICATION STYLESHEET
+   Traditional hospital management interface
+   ========================================================= */
+
+
+/* =========================================================
+   1. GLOBAL DESIGN SETTINGS
+   ========================================================= */
+
+:root {
+    --font-family: Tahoma, Arial, sans-serif;
+    --font-size: 13px;
+
+    --page-background: #e8eaed;
+    --workspace-background: #f1f2f3;
+    --panel-background: #ffffff;
+
+    --sidebar-background: #dfe3e7;
+    --sidebar-border: #8b949d;
+
+    --text-color: #252d35;
+    --muted-text: #59636d;
+
+    --border-color: #aeb5bc;
+    --dark-border: #68737d;
+    --tree-line: #59636d;
+
+    --header-background: #d3d9df;
+    --header-text: #202b35;
+
+    --section-background: #dce1e5;
+
+    --selected-background: #c8d8e6;
+    --selected-border: #345b7b;
+    --selected-text: #173d5c;
+
+    --hover-background: #e5edf3;
+
+    --button-background: #e5e8eb;
+    --button-border: #7f8992;
+    --button-text: #26323c;
+
+    --success-background: #e5f0e7;
+    --success-border: #8ba994;
+    --success-text: #285b36;
+
+    --danger-background: #f4e6e6;
+    --danger-border: #c99a9a;
+    --danger-text: #8d2929;
+
+    --warning-background: #f5efdf;
+    --warning-border: #c9b77e;
+    --warning-text: #765b16;
+
+    --info-background: #e5edf4;
+    --info-border: #9aafc2;
+    --info-text: #315a7a;
+
+    --sidebar-width: 255px;
+
+    --row-height: 36px;
+    --child-row-height: 33px;
+
+    --control-height: 36px;
+
+    --spacing-small: 8px;
+    --spacing-medium: 14px;
+    --spacing-large: 20px;
+}
+
+
+/* =========================================================
+   2. RESET AND BASE ELEMENTS
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-family);
+    font-size: var(--font-size);
+    color: var(--text-color);
+    background: var(--page-background);
+    line-height: 1.45;
+}
+
+a {
+    color: #244f70;
+}
+
+a:hover {
+    color: #173d5c;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: #293844;
+    font-family: var(--font-family);
+}
+
+p {
+    margin-top: 0;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--border-color);
+}
+
+
+/* =========================================================
+   3. APPLICATION LAYOUT
+   ========================================================= */
+
+.app-shell {
+    min-height: 100vh;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: var(--sidebar-width);
+    display: flex;
+    flex-direction: column;
+    background: var(--sidebar-background);
+    border-right: 1px solid var(--sidebar-border);
+    z-index: 20;
+}
+
+.sidebar-brand {
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    background: var(--header-background);
+    border-bottom: 1px solid var(--dark-border);
+    color: var(--header-text);
+    font-size: 15px;
+    font-weight: bold;
+    line-height: 1.3;
+}
+
+.sidebar-nav {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 12px 8px 20px;
+}
+
+
+/* =========================================================
+   4. SIDEBAR NAVIGATION
+   ========================================================= */
+
+.nav-link,
+.nav-group summary {
+    min-height: var(--row-height);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 9px;
+    color: var(--text-color);
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    list-style: none;
+    border: 1px solid transparent;
+}
+
+.nav-group summary::-webkit-details-marker {
+    display: none;
+}
+
+.nav-group summary::marker {
+    content: "";
+}
+
+.nav-link:hover,
+.nav-group summary:hover {
+    background: var(--hover-background);
+    border-color: #a0aab3;
+}
+
+.nav-link.active {
+    color: var(--selected-text);
+    background: var(--selected-background);
+    border: 1px solid var(--selected-border);
+}
+
+.nav-group {
+    margin-top: 4px;
+}
+
+.nav-group summary {
+    min-height: 39px;
+    padding-left: 9px;
+    border-bottom: 1px solid #b5bdc4;
+}
+
+.nav-group summary::after {
+    content: "+";
+    width: 17px;
+    height: 17px;
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #68737d;
+    background: #f1f2f3;
+    color: #26323d;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.nav-group[open] > summary::after {
+    content: "−";
+}
+
+.nav-group[open] > summary {
+    background: #d2d8de;
+    border-color: #929da7;
+}
+
+.nav-children {
+    position: relative;
+    margin: 2px 0 7px 18px;
+    padding: 3px 0 3px 16px;
+    border-left: 1px solid var(--tree-line);
+}
+
+.nav-children .nav-link {
+    position: relative;
+    min-height: var(--child-row-height);
+    margin: 1px 0;
+    padding: 6px 8px;
+    font-size: 12.5px;
+    font-weight: bold;
+}
+
+.nav-children .nav-link::before {
+    content: "";
+    position: absolute;
+    left: -17px;
+    top: 50%;
+    width: 16px;
+    border-top: 1px solid var(--tree-line);
+}
+
+.nav-icon {
+    display: none;
+    width: 20px;
+    flex: 0 0 20px;
+    text-align: center;
+    font-family: "Segoe UI Symbol", Tahoma, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1;
+}
+
+.icons-enabled .nav-icon {
+    display: inline-block;
+}
+
+
+/* =========================================================
+   5. MAIN WORKSPACE AND TOPBAR
+   ========================================================= */
+
+.main-area {
+    min-height: 100vh;
+    margin-left: var(--sidebar-width);
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar {
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 0 20px;
+    background: var(--header-background);
+    border-bottom: 1px solid var(--dark-border);
+}
+
+.topbar-title {
+    color: var(--header-text);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: #303b45;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.user-info form {
+    margin: 0;
+}
+
+.page-content {
+    flex: 1;
+    min-width: 0;
+    padding: 20px;
+    background: var(--workspace-background);
+}
+
+
+/* =========================================================
+   6. PAGE HEADINGS
+   Use on Departments, Locations, Users, Analytics,
+   Inventory, Maintenance and other module pages.
+   ========================================================= */
+.maintenance-photo {
+    width: 110px;
+    height: 85px;
+    object-fit: contain;
+    border: 1px solid #d9dee3;
+    padding: 3px;
+    background: #fff;
+}
+
+.page-heading,
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 0 0 18px;
+    padding: 0 0 11px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.page-heading h1,
+.page-header h1,
+.page-heading h2,
+.page-header h2 {
+    margin: 0;
+    color: #293844;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.page-heading p,
+.page-header p {
+    margin: 4px 0 0;
+    color: var(--muted-text);
+    font-size: 12px;
+}
+
+.page-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+
+/* =========================================================
+   USER MANAGEMENT INDEX
+   ========================================================= */
+
+.user-index-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.user-search-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 0;
+}
+
+.user-search-form input {
+    width: 360px;
+    max-width: 100%;
+    min-height: 32px;
+}
+
+.user-index-toolbar > .btn {
+    white-space: nowrap;
+}
+
+.user-table {
+    width: 100%;
+    table-layout: fixed;
+}
+
+.user-table th,
+.user-table td {
+    padding: 8px 10px;
+    vertical-align: middle;
+}
+
+.user-table tbody tr {
+    height: 42px;
+}
+
+/* Column widths */
+
+.user-table .col-sno {
+    width: 6%;
+}
+
+.user-table .col-employee {
+    width: 12%;
+}
+
+.user-table .col-name {
+    width: 19%;
+}
+
+.user-table .col-email {
+    width: 17%;
+}
+
+.user-table .col-designation {
+    width: 12%;
+}
+
+.user-table .col-status {
+    width: 8%;
+}
+
+.user-table .col-login {
+    width: 17%;
+}
+
+.user-table .col-action {
+    width: 9%;
+}
+
+/* Keep long values from stretching the table */
+
+.user-table td {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.user-table .user-name-cell {
+    font-weight: bold;
+}
+
+/* Simple text status */
+
+.user-status-active {
+    color: #28713e;
+    font-weight: bold;
+}
+
+.user-status-inactive {
+    color: #a12b2b;
+    font-weight: bold;
+}
+
+/* Table action link */
+
+.user-table .table-action {
+    color: #244f70;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.user-table .table-action:hover {
+    color: #173d5c;
+    text-decoration: underline;
+}
+
+/* Pagination */
+
+.user-pagination {
+    margin-top: 14px;
+}
+
+/* Smaller screens */
+
+@media (max-width: 900px) {
+    .user-table {
+        min-width: 950px;
+    }
+}
+
+@media (max-width: 600px) {
+    .user-index-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .user-search-form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .user-search-form input {
+        width: 100%;
+    }
+
+    .user-index-toolbar > .btn {
+        align-self: flex-start;
+    }
+}
+
+/* =========================================================
+   AUDIT LOGS INDEX
+   ========================================================= */
+
+.audit-filter-panel {
+    margin-bottom: 16px;
+}
+
+.audit-filter-form {
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.audit-filter-form .filter-field {
+    flex: 1 1 140px;
+    min-width: 120px;
+}
+
+.audit-filter-form .audit-user-filter {
+    flex: 2 1 230px;
+}
+
+.audit-filter-form .audit-date-filter {
+    flex: 1 1 145px;
+}
+
+.audit-filter-form .filter-actions {
+    flex: 0 0 auto;
+    padding-bottom: 0;
+}
+
+.audit-records-panel {
+    padding: 0;
+}
+
+.audit-records-panel .records-summary {
+    margin: 0;
+    padding: 8px 12px;
+    font-size: 12px;
+}
+
+.audit-log-table {
+    width: 100%;
+    table-layout: fixed;
+    font-size: 12px;
+}
+
+.audit-log-table th,
+.audit-log-table td {
+    padding: 7px 8px;
+    line-height: 1.35;
+    vertical-align: middle;
+}
+
+.audit-log-table tbody tr {
+    height: 36px;
+}
+
+/* Column widths */
+
+.audit-log-table .col-id {
+    width: 6%;
+}
+
+.audit-log-table .col-date {
+    width: 16%;
+}
+
+.audit-log-table .col-user {
+    width: 15%;
+}
+
+.audit-log-table .col-event {
+    width: 14%;
+}
+
+.audit-log-table .col-description {
+    width: 29%;
+}
+
+.audit-log-table .col-ip {
+    width: 11%;
+}
+
+.audit-log-table .col-action {
+    width: 9%;
+}
+
+/* Keep lengthy values within their cells */
+
+.audit-log-table td {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.audit-log-table .audit-description {
+    max-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Action link */
+
+.audit-log-table .table-action {
+    color: #244f70;
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.audit-log-table .table-action:hover {
+    color: #173d5c;
+    text-decoration: underline;
+}
+
+/* Pagination */
+
+.audit-pagination {
+    padding: 0 12px 12px;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .audit-log-table {
+        min-width: 1000px;
+    }
+}
+
+@media (max-width: 650px) {
+    .audit-filter-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .audit-filter-form .filter-field,
+    .audit-filter-form .audit-user-filter,
+    .audit-filter-form .audit-date-filter {
+        width: 100%;
+        flex: 1 1 auto;
+    }
+
+    .audit-filter-form .filter-actions {
+        flex-wrap: wrap;
+    }
+}
+
+/* =========================================================
+   7. CONTENT PANELS
+   General reusable panel.
+   ========================================================= */
+
+.content-panel,
+.panel,
+.card {
+    min-width: 0;
+    margin-bottom: 16px;
+    padding: 14px;
+    background: var(--panel-background);
+    border: 1px solid var(--border-color);
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.panel-heading,
+.card-header {
+    margin: -14px -14px 14px;
+    padding: 9px 12px;
+    background: var(--section-background);
+    border-bottom: 1px solid var(--border-color);
+    color: #293844;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.panel-heading h2,
+.panel-heading h3,
+.card-header h2,
+.card-header h3 {
+    margin: 0;
+    color: inherit;
+    font-size: inherit;
+    font-weight: bold;
+}
+
+.panel-heading p,
+.card-header p {
+    margin: 3px 0 0;
+    color: var(--muted-text);
+    font-size: 12px;
+    font-weight: normal;
+}
+
+.panel-body,
+.card-body {
+    padding: 0;
+}
+
+.panel-footer,
+.card-footer {
+    margin: 14px -14px -14px;
+    padding: 10px 14px;
+    background: #f0f2f3;
+    border-top: 1px solid var(--border-color);
+}
+
+
+/* =========================================================
+   8. SEARCH AND FILTER PANELS
+   ========================================================= */
+
+.filter-panel,
+.search-panel {
+    margin-bottom: 16px;
+    padding: 14px;
+    background: var(--panel-background);
+    border: 1px solid var(--border-color);
+}
+
+.filter-heading {
+    margin-bottom: 10px;
+    color: #293844;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.filter-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.filter-field {
+    display: flex;
+    flex: 1 1 180px;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 150px;
+}
+
+.filter-field label {
+    font-weight: bold;
+}
+
+.filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+
+/* =========================================================
+   9. RECORD PANELS AND SUMMARY TEXT
+   ========================================================= */
+
+.records-panel {
+    padding: 14px;
+    background: var(--panel-background);
+    border: 1px solid var(--border-color);
+}
+
+.records-heading {
+    margin: 0 0 8px;
+    color: #293844;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.records-summary {
+    margin-bottom: 0;
+    padding: 9px 12px;
+    background: #eef0f2;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.records-summary strong {
+    font-weight: bold;
+}
+
+
+/* =========================================================
+   10. TABLES
+   Shared table design for every module.
+   ========================================================= */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+th,
+td {
+    padding: 8px 9px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: middle;
+}
+
+th {
+    background: var(--section-background);
+    color: #293844;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+tbody tr:nth-child(even) {
+    background: #f0f2f3;
+}
+
+tbody tr:hover {
+    background: #e5edf3;
+}
+
+.table-compact th,
+.table-compact td {
+    padding: 6px 8px;
+}
+
+.table-fixed {
+    table-layout: fixed;
+}
+
+.table-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.table-actions form {
+    display: inline;
+    margin: 0;
+}
+
+.table-empty {
+    padding: 22px;
+    color: var(--muted-text);
+    text-align: center;
+}
+
+.table-count {
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   11. FORMS
+   Shared form design for all create/edit pages.
+   ========================================================= */
+
+.form-panel {
+    max-width: 900px;
+    padding: 14px;
+    background: var(--panel-background);
+    border: 1px solid var(--border-color);
+}
+
+.form-section {
+    margin-bottom: 18px;
+}
+
+.form-section-heading {
+    margin: 0 -14px 14px;
+    padding: 9px 12px;
+    background: var(--section-background);
+    border-bottom: 1px solid var(--border-color);
+    color: #293844;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px 16px;
+}
+
+.form-field {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.form-field.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-field label,
+.form-row label {
+    color: #303b45;
+    font-weight: bold;
+}
+
+.form-field small,
+.form-help {
+    color: var(--muted-text);
+    font-size: 11px;
+}
+
+.form-row {
+    margin-bottom: 12px;
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-color);
+}
+
+.required-mark {
+    color: #a52a2a;
+    font-weight: bold;
+}
+
+
+/* =========================================================
+   12. INPUTS AND SELECT CONTROLS
+   ========================================================= */
+
+input,
+select,
+textarea {
+    max-width: 100%;
+    min-height: var(--control-height);
+    padding: 7px 8px;
+    border: 1px solid #929ca5;
+    border-radius: 0;
+    background: #fff;
+    color: #28343e;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    width: auto;
+    min-height: auto;
+    padding: 0;
+    accent-color: #345b7b;
+}
+
+input[type="file"] {
+    min-height: auto;
+    padding: 6px;
+}
+
+textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 1px solid #426d91;
+    border-color: #426d91;
+}
+
+input:disabled,
+select:disabled,
+textarea:disabled {
+    background: #e9ecef;
+    color: #66717a;
+    cursor: not-allowed;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #78828b;
+}
+
+
+/* =========================================================
+   13. BUTTONS AND ACTION LINKS
+   ========================================================= */
+
+button,
+.button,
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 30px;
+    padding: 6px 12px;
+    border: 1px solid var(--button-border);
+    border-radius: 0;
+    background: var(--button-background);
+    color: var(--button-text);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: bold;
+    line-height: 1.3;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:hover,
+.button:hover,
+.btn:hover {
+    background: #d5dce2;
+    border-color: #566574;
+    color: #172f43;
+}
+
+button:disabled,
+.btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: #d7e2eb;
+    border-color: #71899c;
+    color: #244762;
+}
+
+.btn-primary:hover {
+    background: #c7d7e4;
+}
+
+.btn-secondary {
+    background: var(--button-background);
+    border-color: var(--button-border);
+    color: var(--button-text);
+}
+
+.btn-danger {
+    background: #f1e1e1;
+    border-color: #bd8585;
+    color: #842b2b;
+}
+
+.btn-danger:hover {
+    background: #e9d0d0;
+}
+
+.btn-success {
+    background: #e2ece4;
+    border-color: #8ba994;
+    color: #285b36;
+}
+
+.btn-success:hover {
+    background: #d4e5d8;
+}
+
+.btn-small {
+    min-height: 25px;
+    padding: 4px 8px;
+    font-size: 11px;
+}
+
+.btn-link {
+    min-height: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #244f70;
+    text-decoration: underline;
+}
+
+.btn-link:hover {
+    background: transparent;
+    color: #173d5c;
+}
+
+
+/* =========================================================
+   14. STATUS LABELS
+   Shared status presentation.
+   ========================================================= */
+
+.status,
+.status-label {
+    display: inline-block;
+    padding: 3px 7px;
+    border: 1px solid var(--border-color);
+    background: #eef0f2;
+    color: #424d57;
+    font-size: 11px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.status-active{
+    color: var(--success-text);
+}
+.status-success {
+    background: var(--success-background);
+    border-color: var(--success-border);
+    color: var(--success-text);
+}
+
+.status-inactive,
+.status-danger {
+    background: var(--danger-background);
+    border-color: var(--danger-border);
+    color: var(--danger-text);
+}
+
+.status-warning {
+    background: var(--warning-background);
+    border-color: var(--warning-border);
+    color: var(--warning-text);
+}
+
+.status-info {
+    background: var(--info-background);
+    border-color: var(--info-border);
+    color: var(--info-text);
+}
+
+
+/* =========================================================
+   15. ALERTS AND VALIDATION MESSAGES
+   ========================================================= */
+
+.alert {
+    margin-bottom: 14px;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    background: #f0f2f3;
+    color: var(--text-color);
+}
+
+.alert-success {
+    background: var(--success-background);
+    border-color: var(--success-border);
+    color: var(--success-text);
+}
+
+.alert-danger,
+.alert-error {
+    background: var(--danger-background);
+    border-color: var(--danger-border);
+    color: var(--danger-text);
+}
+
+.alert-warning {
+    background: var(--warning-background);
+    border-color: var(--warning-border);
+    color: var(--warning-text);
+}
+
+.alert-info {
+    background: var(--info-background);
+    border-color: var(--info-border);
+    color: var(--info-text);
+}
+
+.field-error,
+.text-danger {
+    display: block;
+    margin-top: 4px;
+    color: #a52a2a;
+    font-size: 11px;
+}
+
+.is-invalid {
+    border-color: #a52a2a;
+}
+
+
+/* =========================================================
+   16. LOCATION HIERARCHY
+   Shared tree design for hospital locations and other
+   hierarchical records.
+   ========================================================= */
+
+/* =========================================================
+   LOCATION HIERARCHY TREE
+   High-contrast traditional management-system tree
+   ========================================================= */
+
+
+/* =========================================
+   LOCATION HIERARCHY TREE
+========================================= */
+
+.location-tree-container {
+    background: var(--panel-background);
+    border: 1px solid var(--border-color);
+}
+
+.location-tree-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    background: var(--header-background);
+    border-bottom: 1px solid var(--dark-border);
+    color: var(--header-text);
+    font-weight: bold;
+}
+
+#locationTree {
+    padding: 8px 12px;
+}
+
+/* Node structure */
+
+.location-node {
+    position: relative;
+    min-width: 0;
+}
+
+.location-node + .location-node {
+    border-top: 1px solid #aeb8c2;
+}
+
+.location-details {
+    margin: 0;
+    padding: 0;
+}
+
+/* Parent row */
+
+.location-summary {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 43px;
+    gap: 8px;
+    padding: 5px 8px;
+    color: #173d5c;
+    cursor: pointer;
+    list-style: none;
+}
+
+.location-summary::-webkit-details-marker {
+    display: none;
+}
+
+.location-summary::before {
+    content: "▸";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 17px;
+    flex: 0 0 17px;
+    color: #203f59;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.location-details[open] > .location-summary::before {
+    content: "▾";
+}
+
+.location-summary:hover,
+.location-leaf-row:hover {
+    background: var(--selected-background);
+}
+
+/* Name and code */
+
+.location-node-info {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    flex: 0 1 auto;
+}
+
+.location-type-icon {
+    display: block;
+    width: 22px;
+    height: 22px;
+    flex: 0 0 22px;
+    color: #203f59;
+}
+
+.location-name {
+    color: #173d5c;
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.location-code {
+    color: #344f66;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+
+
+/* ADDED LATER */
+
+/* =========================================
+   LOCATION SEARCH FILTER TABLE
+========================================= */
+
+.location-search-table {
+    width: 100%;
+    table-layout: auto;
+}
+
+.location-search-table th {
+    width: 1%;
+    padding: 7px 10px;
+    white-space: nowrap;
+    background: var(--section-background);
+}
+
+.location-search-table td {
+    padding: 6px 8px;
+    background: #fff;
+}
+
+.location-search-table input,
+.location-search-table select {
+    display: block;
+    width: 100%;
+    min-width: 100px;
+    height: 36px;
+}
+
+.location-search-table td:first-of-type input {
+    min-width: 190px;
+}
+
+.location-search-table .location-search-button {
+    width: 1%;
+    white-space: nowrap;
+}
+
+.location-search-table .location-search-button button {
+    min-width: 70px;
+}
+
+@media (max-width: 950px) {
+    .location-search-table {
+        min-width: 850px;
+    }
+}
+
+/* =========================================================
+   16. LOCATION HIERARCHY
+   Navigation-style expandable tree
+   ========================================================= */
+
+.location-tree-container {
+    background: var(--panel-background);
+    border: 1px solid var(--border-color);
+}
+
+.location-tree-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    background: var(--header-background);
+    border-bottom: 1px solid var(--dark-border);
+    color: var(--header-text);
+    font-weight: bold;
+}
+
+#locationTree {
+    padding: 8px 12px;
+}
+
+/* Node structure */
+
+.location-node {
+    position: relative;
+    min-width: 0;
+}
+
+.location-details {
+    margin: 0;
+    padding: 0;
+}
+
+.location-details > summary::-webkit-details-marker {
+    display: none;
+}
+
+.location-details > summary::marker {
+    content: "";
+}
+
+/* Expandable parent rows */
+
+.location-summary {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 43px;
+    gap: 9px;
+    padding: 5px 8px;
+    color: var(--text-color);
+    cursor: pointer;
+    list-style: none;
+}
+
+.location-summary::before {
+    content: "+";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    border: 1px solid #68737d;
+    background: #f1f2f3;
+    color: #26323d;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.location-details[open] > .location-summary::before {
+    content: "−";
+}
+
+.location-summary:hover,
+.location-leaf-row:hover {
+    background: var(--hover-background);
+}
+
+.location-details[open] > .location-summary {
+    background: #d2d8de;
+}
+
+/* Location name and code */
+
+.location-node-info {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    flex: 0 1 auto;
+}
+
+.location-type-icon {
+    display: block;
+    width: 22px;
+    height: 22px;
+    flex: 0 0 22px;
+    color: #203f59;
+}
+
+.location-name {
+    color: var(--selected-text);
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.location-code {
+    color: #344f66;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* Action controls and dashed separator */
+
+.location-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex: 1 1 auto;
+    min-width: 105px;
+    margin-left: 8px;
+}
+
+.location-actions::before {
+    content: "";
+    display: block;
+    flex: 1 1 auto;
+    min-width: 25px;
+    margin-right: 5px;
+    border-bottom: 1px dashed #59636d;
+}
+
+.location-action,
+.location-action-form button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 29px;
+    height: 29px;
+    flex: 0 0 29px;
+    padding: 0;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #203f59;
+    font-size: 19px;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.location-action svg,
+.location-action-form button svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.location-action:hover,
+.location-action-form button:hover {
+    background: var(--selected-background);
+    border-color: var(--selected-border);
+}
+
+.location-action-form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.location-action.action-deactivate {
+    color: #a12626;
+}
+
+.location-action.action-activate {
+    color: #26743a;
+}
+
+/* Leaf rows: align with parent expand controls */
+
+.location-leaf-row {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 43px;
+    gap: 9px;
+    padding: 5px 8px;
+}
+
+.location-leaf-row::before {
+    content: "";
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+}
+
+/* Hierarchy connector lines */
+.location-checkbox-children {
+    margin-left: 20px;
+    padding-left: 0;
+    border: none;
+}
+
+.location-children {
+    margin-left: 18px;
+    padding-left: 22px;
+    border-left: 1px solid var(--tree-line);
+}
+
+.location-children > .location-node {
+    position: relative;
+}
+
+.location-children > .location-node::before {
+    content: "";
+    position: absolute;
+    left: -23px;
+    top: 21px;
+    width: 22px;
+    border-top: 1px solid var(--tree-line);
+}
+
+/* Alternating row backgrounds */
+
+#locationTree > .location-node:nth-child(odd) {
+    background: #f5f6f7;
+}
+
+#locationTree > .location-node:nth-child(even) {
+    background: #e8edf1;
+}
+
+.location-children > .location-node:nth-child(odd) {
+    background: #f5f6f7;
+}
+
+.location-children > .location-node:nth-child(even) {
+    background: #e8edf1;
+}
+
+/* Empty state */
+
+.empty-locations {
+    padding: 18px;
+    color: var(--muted-text);
+    text-align: center;
+}
+
+/* Responsive layout */
+
+@media (max-width: 750px) {
+    .location-summary,
+    .location-leaf-row {
+        flex-wrap: wrap;
+    }
+
+    .location-node-info {
+        flex-wrap: wrap;
+    }
+
+    .location-actions {
+        flex-basis: 100%;
+        margin-left: 27px;
+    }
+
+    .location-actions::before {
+        min-width: 20px;
+    }
+
+    .location-children {
+        margin-left: 10px;
+        padding-left: 15px;
+    }
+
+    .location-children > .location-node::before {
+        left: -16px;
+        width: 15px;
+    }
+}
+
+/* ADDED LATER ENDS */
+/* Actions: dashed separator followed by controls */
+
+.location-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex: 1 1 auto;
+    min-width: 105px;
+    margin-left: 8px;
+}
+
+.location-actions::before {
+    content: "";
+    display: block;
+    flex: 1 1 auto;
+    min-width: 25px;
+    margin-right: 5px;
+    border-bottom: 1px dashed #59636d;
+}
+
+.location-action,
+.location-action-form button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 29px;
+    height: 29px;
+    flex: 0 0 29px;
+    padding: 0;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #203f59;
+    font-size: 19px;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.location-action svg,
+.location-action-form button svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.location-action:hover,
+.location-action-form button:hover {
+    background: var(--selected-background);
+    border-color: var(--selected-border);
+}
+
+.location-action-form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.location-action.action-deactivate {
+    color: #a12626;
+}
+
+.location-action.action-activate {
+    color: #26743a;
+}
+
+/* Leaf row */
+
+.location-leaf-row {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 43px;
+    gap: 8px;
+    padding: 5px 8px;
+}
+
+.location-leaf-row::before {
+    content: "—";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 17px;
+    flex: 0 0 17px;
+    color: #203f59;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+/* Tree connector lines */
+
+.location-children {
+    margin-left: 18px;
+    padding-left: 22px;
+    border-left: 2px solid #59636d;
+}
+
+.location-children > .location-node {
+    position: relative;
+}
+
+.location-children > .location-node::before {
+    content: "";
+    position: absolute;
+    left: -24px;
+    top: 21px;
+    width: 22px;
+    border-top: 2px solid #59636d;
+}
+
+/* Alternating rows */
+
+#locationTree > .location-node:nth-child(even) {
+    background: #e8edf1;
+}
+
+.location-children > .location-node:nth-child(even) {
+    background: #e8edf1;
+}
+
+.location-children > .location-node:nth-child(odd) {
+    background: #f5f6f7;
+}
+
+/* Empty state */
+
+.empty-locations {
+    padding: 18px;
+    color: var(--muted-text);
+    text-align: center;
+}
+
+/* Responsive */
+
+@media (max-width: 750px) {
+    .location-summary,
+    .location-leaf-row {
+        flex-wrap: wrap;
+    }
+
+    .location-node-info {
+        flex-wrap: wrap;
+    }
+
+    .location-actions {
+        flex-basis: 100%;
+        margin-left: 25px;
+    }
+
+    .location-actions::before {
+        min-width: 20px;
+    }
+
+    .location-children {
+        margin-left: 10px;
+        padding-left: 15px;
+    }
+
+    .location-children > .location-node::before {
+        left: -17px;
+        width: 15px;
+    }
+}
+
+
+/* =========================================================
+   17. DEPARTMENT LOCATION ASSIGNMENT TREE
+   ========================================================= */
+
+.location-checkbox-tree {
+    padding: 8px 0;
+}
+
+.location-checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+    padding: 4px 8px;
+    border-bottom: 1px solid #e2e5e8;
+}
+
+.location-checkbox-row:hover {
+    background: #f0f3f5;
+}
+
+.location-checkbox-row input[type="checkbox"] {
+    margin: 0;
+}
+
+.location-checkbox-name {
+    font-weight: bold;
+}
+
+.location-checkbox-meta {
+    color: var(--muted-text);
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   18. DASHBOARD AND ANALYTICS
+   Plain, compact information panels.
+   ========================================================= */
+
+.dashboard-grid,
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.dashboard-section,
+.analytics-section {
+    min-width: 0;
+    background: var(--panel-background);
+    border: 1px solid var(--border-color);
+}
+
+.dashboard-section-heading,
+.analytics-section-heading {
+    padding: 9px 11px;
+    background: var(--section-background);
+    border-bottom: 1px solid var(--border-color);
+    color: #293844;
+    font-weight: bold;
+}
+
+.dashboard-section-body,
+.analytics-section-body {
+    padding: 12px;
+}
+
+.summary-table {
+    width: 100%;
+}
+
+.summary-table th,
+.summary-table td {
+    padding: 7px 9px;
+}
+
+.summary-value {
+    font-weight: bold;
+    text-align: right;
+}
+
+.metric-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.metric-item {
+    padding: 10px;
+    background: #f0f2f3;
+    border: 1px solid var(--border-color);
+}
+
+.metric-label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--muted-text);
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.metric-value {
+    display: block;
+    color: #293844;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+
+/* =========================================================
+   19. PAGINATION
+   ========================================================= */
+
+.pagination {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pagination li {
+    display: inline-flex;
+}
+
+.pagination a,
+.pagination span {
+    display: inline-block;
+    min-width: 30px;
+    padding: 5px 9px;
+    border: 1px solid var(--border-color);
+    background: #fff;
+    color: #244f70;
+    text-align: center;
+    text-decoration: none;
+}
+
+.pagination .active span {
+    background: var(--selected-background);
+    border-color: var(--selected-border);
+    color: var(--selected-text);
+    font-weight: bold;
+}
+
+.pagination .disabled span {
+    background: #eceeef;
+    color: #929ca5;
+}
+
+
+/* =========================================================
+   20. CHECKBOXES AND SELECTION LISTS
+   ========================================================= */
+
+.checkbox-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-bottom: 1px solid #e1e5e8;
+}
+
+.checkbox-item:hover {
+    background: #f1f3f5;
+}
+
+.checkbox-item label {
+    cursor: pointer;
+    font-weight: normal;
+}
+
+
+/* =========================================================
+   21. DETAIL / INFORMATION TABLES
+   ========================================================= */
+
+.detail-table {
+    width: 100%;
+    max-width: 100%;
+}
+
+.detail-table th {
+    width: 35%;
+    background: var(--section-background);
+}
+
+.detail-table td {
+    background: #fff;
+}
+
+.detail-table tr:nth-child(even) td {
+    background: #f0f2f3;
+}
+
+
+/* =========================================================
+   22. UTILITY CLASSES
+   ========================================================= */
+
+.text-muted {
+    color: var(--muted-text);
+}
+
+.text-bold {
+    font-weight: bold;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-left {
+    text-align: left;
+}
+
+.mt-0 {
+    margin-top: 0;
+}
+
+.mt-1 {
+    margin-top: 8px;
+}
+
+.mt-2 {
+    margin-top: 14px;
+}
+
+.mt-3 {
+    margin-top: 20px;
+}
+
+.mb-0 {
+    margin-bottom: 0;
+}
+
+.mb-1 {
+    margin-bottom: 8px;
+}
+
+.mb-2 {
+    margin-bottom: 14px;
+}
+
+.mb-3 {
+    margin-bottom: 20px;
+}
+
+.w-100 {
+    width: 100%;
+}
+
+.d-flex {
+    display: flex;
+}
+
+.align-center {
+    align-items: center;
+}
+
+.justify-between {
+    justify-content: space-between;
+}
+
+.flex-wrap {
+    flex-wrap: wrap;
+}
+
+.gap-1 {
+    gap: 8px;
+}
+
+.gap-2 {
+    gap: 14px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =========================================================
+   23. RESPONSIVE LAYOUT
+   ========================================================= */
+
+@media (max-width: 1000px) {
+    .dashboard-grid,
+    .analytics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .metric-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 800px) {
+    :root {
+        --sidebar-width: 225px;
+    }
+
+    .page-content {
+        padding: 15px;
+    }
+
+    .topbar {
+        padding: 0 14px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        max-height: 42vh;
+        border-right: 0;
+        border-bottom: 1px solid var(--sidebar-border);
+    }
+
+    .sidebar-brand {
+        min-height: 48px;
+    }
+
+    .main-area {
+        margin-left: 0;
+        min-height: 58vh;
+    }
+
+    .topbar {
+        min-height: 52px;
+        flex-wrap: wrap;
+        padding: 9px 12px;
+    }
+
+    .user-info {
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .page-content {
+        padding: 12px;
+    }
+
+    .dashboard-grid,
+    .analytics-grid,
+    .metric-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .filter-field {
+        width: 100%;
+    }
+
+    .location-row {
+        flex-wrap: wrap;
+    }
+
+    .location-actions {
+        padding-left: 28px;
+    }
+
+    .page-heading,
+    .page-header {
+        align-items: flex-start;
+    }
+}
+
+
+/* =========================================================
+   STANDARD PAGE SECTIONS AND FORMS
+   Reusable across all application modules
+   ========================================================= */
+
+/* Consistent spacing between content sections */
+
+.content-panel {
+    margin-bottom: 16px;
+    min-width: 0;
+}
+
+.content-panel + .content-panel {
+    margin-top: 16px;
+}
+
+/* Standard two-column form layout */
+
+.form-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.form-table th {
+    width: 30%;
+    text-align: left;
+    font-weight: bold;
+    background: var(--header-background);
+}
+
+.form-table td {
+    width: 70%;
+    background: #fff;
+}
+
+.form-table input,
+.form-table select,
+.form-table textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+}
+
+.form-table textarea {
+    resize: vertical;
+}
+
+/* Form buttons */
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 12px;
+}
+
+.form-actions form {
+    margin: 0;
+}
+
+/* Standard messages */
+
+.message {
+    padding: 10px 12px;
+    margin-bottom: 15px;
+    border: 1px solid var(--border-color);
+    background: #fff;
+}
+
+.message-success {
+    background: #e7efe8;
+    border-color: #9aaf9d;
+    color: #285b32;
+}
+
+.message-error {
+    background: #f5e9e8;
+    border-color: #c9a19d;
+    color: #8a2922;
+}
+
+.field-error {
+    display: block;
+    margin-top: 5px;
+    color: #a12620;
+    font-size: 12px;
+}
+
+/* Standard page heading actions */
+
+.page-heading-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.page-heading-row .page-heading {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+/* Standard record information */
+
+.record-summary {
+    margin-bottom: 8px;
+    padding: 8px 10px;
+    background: var(--workspace-background);
+    border: 1px solid var(--border-color);
+}
+
+.record-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.record-actions form {
+    display: inline;
+    margin: 0;
+}
+
+.record-actions a {
+    color: var(--selected-text);
+    font-weight: bold;
+}
+
+/* Consistent empty table message */
+
+.empty-table {
+    padding: 22px 10px;
+    text-align: center;
+    color: var(--muted-text);
+}
+
+/* Responsive form layout */
+
+@media (max-width: 650px) {
+    .form-table,
+    .form-table tbody,
+    .form-table tr,
+    .form-table th,
+    .form-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .form-table th {
+        border-bottom: 0;
+    }
+
+    .form-table td {
+        border-top: 0;
+    }
+
+    .page-heading-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* =========================================================
+   DEPARTMENT PAGES
+   Uses the shared dashboard panel and table design.
+   Scoped to avoid changing the dashboard.
+   ========================================================= */
+
+.department-page {
+    width: 100%;
+}
+
+.department-page .page-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.department-page .page-toolbar h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.department-page .department-panel {
+    margin-bottom: 18px;
+    width: 100%;
+}
+
+.department-page .department-panel-body {
+    padding: 12px 14px;
+    background: #fff;
+}
+
+.department-page .department-filter-grid {
+    display: grid;
+    grid-template-columns: minmax(250px, 2fr) minmax(180px, 1fr);
+    gap: 16px;
+    align-items: end;
+}
+
+.department-page .department-filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.department-page .department-filter-field label {
+    font-weight: 700;
+    margin: 0;
+}
+
+.department-page .department-filter-field input,
+.department-page .department-filter-field select {
+    width: 100%;
+    min-width: 0;
+    height: 38px;
+    padding: 7px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 0;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+}
+
+.department-page .department-filter-field input:focus,
+.department-page .department-filter-field select:focus {
+    outline: 1px solid var(--primary-color);
+    outline-offset: 0;
+}
+
+.department-page .department-form-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.department-page .department-record-count {
+    margin-bottom: 8px;
+}
+
+.department-page .department-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.department-page .department-actions form {
+    display: inline;
+    margin: 0;
+}
+
+.department-page .table-action {
+    display: inline-block;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--primary-color);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.department-page .table-action.danger {
+    color: #a12622;
+}
+
+.department-page .empty-state {
+    text-align: center;
+    padding: 24px 10px;
+}
+
+.department-page .department-pagination {
+    margin-top: 14px;
+}
+
+@media (max-width: 750px) {
+    .department-page .department-filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .department-page .page-toolbar {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+}
+
+.page-content section{
+    margin-bottom: 25px;
+}
+
+
+/* =========================================
+   DEPARTMENT PAGE - COMPACT TABLE
+========================================= */
+
+.department-table {
+    width: 100%;
+    table-layout: fixed;
+}
+
+.department-table th,
+.department-table td {
+    padding: 8px 10px;
+    vertical-align: middle;
+}
+
+/* Column widths */
+
+.department-table .col-sno {
+    width: 7%;
+}
+
+.department-table .col-code {
+    width: 13%;
+}
+
+.department-table .col-name {
+    width: 22%;
+}
+
+.department-table .col-description {
+    width: 15%;
+}
+
+.department-table .col-status {
+    width: 12%;
+}
+
+.department-table .col-created {
+    width: 12%;
+}
+
+.department-table .col-actions {
+    width: 100px;
+}
+
+/* Keep long text on one line */
+
+.department-table .truncate-cell {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Compact action controls */
+
+.department-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+.department-actions form {
+    display: inline-flex;
+    margin: 0;
+    padding: 0;
+}
+
+.department-actions .icon-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 29px;
+    height: 29px;
+    padding: 0;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #263f55;
+    font-size: 18px;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.department-actions .icon-action:hover {
+    background: #e5ebf0;
+    border-color: #aab6c1;
+}
+
+.department-actions .action-deactivate {
+    color: #a52a2a;
+}
+
+.department-actions .action-activate {
+    color: #26743a;
+}
+
+/* Prevent action controls from increasing row height */
+
+.department-table tbody tr {
+    height: 42px;
+}
+
+.department-table tbody td {
+    line-height: 1.35;
+}
+
+/* Compact search form fields */
+
+.form-table .field-cell {
+    padding: 0;
+}
+
+.form-table .field-cell input,
+.form-table .field-cell select {
+    display: block;
+    width: 100%;
+    min-height: 36px;
+    margin: 0;
+    border-radius: 0;
+}
+
+/* Search form buttons */
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 900px) {
+    .department-table {
+        min-width: 850px;
+    }
+}
+

@@ -1,0 +1,27 @@
+:root {
+    /* Typography */
+    --font-family: Arial, Tahoma, sans-serif;
+    --font-size: 13px;
+
+    /* Main colors */
+    --page-background: #f1f1f1;
+    --content-background: #ffffff;
+    --text-color: #222222;
+    --muted-color: #666666;
+
+    /* Navigation */
+    --sidebar-width: 220px;
+    --sidebar-background: #e8e8e8;
+    --sidebar-text: #222222;
+    --sidebar-active: #d5e2ed;
+
+    /* Borders */
+    --border-color: #c8c8c8;
+    --border-width: 1px;
+    --border-radius: 0px;
+
+    /* Layout */
+    --topbar-height: 42px;
+    --content-padding: 16px;
+    --table-row-padding: 7px;
+}

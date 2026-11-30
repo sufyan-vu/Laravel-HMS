@@ -1,0 +1,2 @@
+*.sqlite*
+/storage/app/firebase/service-account.json
